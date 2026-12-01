@@ -4,7 +4,7 @@
 .tl[data-size="l"] { --card-w: 116px; }
 
 .tl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
-.tl-head h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.tl-head h1 { margin: 0; font-size: 34px; line-height: 1.08; }
 .tl-sub { margin-top: 2px; color: var(--muted); }
 .tl-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
@@ -106,7 +106,7 @@ body.dragging .card:hover { transform: none; box-shadow: 0 2px 8px rgba(0, 0, 0,
 }
 .pool-head { display: flex; flex-direction: column; gap: 10px; padding: 14px 14px 12px; border-bottom: 1px solid var(--border); }
 .pool-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.pool-title h2 { margin: 0; font-size: 15px; font-weight: 800; }
+.pool-title h2 { margin: 0; font-size: 17px; line-height: 1.2; }
 .pool-count { padding: 2px 9px; border-radius: 999px; background: var(--panel-3); color: var(--muted); font-weight: 800; font-size: 12px; }
 .pool-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .pool-filters select { width: auto; }

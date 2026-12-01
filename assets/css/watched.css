@@ -1,7 +1,7 @@
 /* Просмотренные фильмы. */
 .wl { max-width: var(--list-w); margin: 0 auto; padding: 24px 24px 80px; }
 .wl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
-.wl-head h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.wl-head h1 { margin: 0; font-size: 34px; line-height: 1.08; }
 .wl-sub { margin-top: 2px; color: var(--muted); }
 .wl-tools { display: flex; gap: 6px; }
 
@@ -55,6 +55,8 @@
 .wl-none { color: var(--dim); }
 .wl-record { display: inline-flex; align-items: center; gap: 6px; color: var(--link); font-weight: 700; font-size: 13px; }
 .wl-record:hover { color: var(--link-hover); text-decoration: underline; }
+.wl-record.wl-stream { color: #b98aff; }  /* фирменный фиолетовый Twitch */
+.wl-record.wl-stream:hover { color: #d4b8ff; }
 .wl-date { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .rate-input { width: 58px; height: 30px; padding: 0 8px; text-align: center; font-weight: 800; }
 .rate-input:disabled { opacity: .5; }
@@ -72,4 +74,22 @@
   .wl-date { margin-left: auto; }
   .wl-comment { flex: 1 1 100%; margin: 0 0 0 64px; }
   .wl .wl-list .wl-row.wl-labels { display: none; }
+}
+
+/* запись в закрытой группе Telegram: как вступить */
+.join-hint { display: flex; flex-direction: column; gap: 14px; }
+.join-steps { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.join-steps li {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: 10px 12px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; counter-increment: step;
+}
+.join-steps li::before {
+  content: counter(step); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--link); font-weight: 800;
+}
+.tg-box { display: flex; flex-direction: column; gap: 10px; padding: 10px 12px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; }
+.tg-note { margin: 0; line-height: 1.45; }
+@media (max-width: 520px) {
+  .join-steps li { grid-template-columns: 26px minmax(0, 1fr); }
+  .join-steps li .btn { grid-column: 2; justify-self: start; }
 }

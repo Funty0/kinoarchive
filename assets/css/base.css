@@ -26,6 +26,8 @@
   --header-h: 64px;
   --page-w: 1600px;  /* тир-листы: широкие ряды постеров */
   --list-w: 1190px;  /* списки (просмотренные, хотим посмотреть): название и оценки рядом, взгляду недалеко */
+  --font-head: "Play", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: dark;
 }
 
@@ -37,10 +39,16 @@ body {
     radial-gradient(1200px 500px at 50% -200px, rgba(150, 28, 38, .16), transparent 70%),
     var(--bg);
   color: var(--text);
-  font: 14px/1.45 "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 14px/1.45 var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 button, input, select { font: inherit; color: inherit; }
+/* заголовки — шрифтом заголовков; у Play есть только 400 и 700 */
+h1, h2, h3, .brand [data-site-title], .film-title, .ws-banner-caption b, .ws-search-title, .cols-form-title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: 0;
+}
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 img { display: block; }
@@ -63,9 +71,12 @@ svg { flex: none; }
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
-.brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 18px; letter-spacing: -.01em; }
+.brand { display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 20.5px; line-height: 1.2; }
 .logo { flex: none; width: 44px; height: 44px; border-radius: 50%; filter: drop-shadow(0 4px 14px rgba(226, 37, 47, .35)); }
-.nav { display: flex; gap: 4px; padding: 4px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+/* при многих соцсетях на средней ширине меню прокручивается, а не вылезает за край */
+.nav { display: flex; gap: 4px; min-width: 0; padding: 4px; overflow-x: auto; scrollbar-width: none; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { flex: none; }
 .nav a {
   display: flex; align-items: center; gap: 8px;
   padding: 7px 16px; border-radius: 9px;
@@ -76,13 +87,26 @@ svg { flex: none; }
 .nav a.active { background: var(--accent); color: #fff; }
 .nav-sep { flex: none; width: 1px; margin: 6px 4px; background: var(--border-2); }
 .top-spacer { flex: 1; }
-.twitch-link {
-  flex: none; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px;
+/* соцсети стримера: Twitch с ником, остальные — значками; цвет значка — фирменный цвет сети */
+.socials { flex: none; display: flex; align-items: center; gap: 6px; }
+.social {
+  --brand: var(--muted);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; min-width: 38px; padding: 0 10px;
   border: 1px solid var(--border-2); border-radius: var(--radius-sm); background: var(--panel);
   color: var(--text); font-weight: 700; font-size: 13.5px; transition: background .15s, border-color .15s;
 }
-.twitch-link svg { color: #a970ff; }  /* фирменный фиолетовый Twitch */
-.twitch-link:hover { background: rgba(145, 70, 255, .14); border-color: rgba(145, 70, 255, .55); }
+.social svg { color: var(--brand); }
+.social:hover { background: color-mix(in srgb, var(--brand) 14%, transparent); border-color: color-mix(in srgb, var(--brand) 55%, transparent); }
+.social-twitch { --brand: #a970ff; padding: 0 14px; }
+.social-youtube { --brand: #ff4e45; }
+.social-telegram { --brand: #2aabee; }
+.social-discord { --brand: #7b87ff; }
+.social-vk { --brand: #5b8fd6; }
+.social-kick { --brand: #53fc18; }
+.social-x, .social-tiktok, .social-link { --brand: #e8eaee; }
+.social-instagram { --brand: #f0508a; }
+.social-boosty { --brand: #f2733b; }
+.social-donate { --brand: #ff6b78; }
 
 /* --- кнопки и поля -------------------------------------------------------- */
 .btn {
@@ -119,7 +143,9 @@ svg { flex: none; }
   background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
   outline: none; transition: border-color .15s;
 }
-.input:focus { border-color: var(--accent); }
+.input:focus, .input.changed { border-color: var(--accent); }
+/* фильтры: красная обводка — только у применённого; фокус на фильтре по умолчанию её не включает */
+:is(.wl-controls, .wl-sort, .ws-controls, .pool-filters) .input:focus:not(.changed) { border-color: var(--border-2); }
 .input::placeholder { color: var(--dim); }
 select.input { padding-right: 8px; cursor: pointer; }
 .search { position: relative; display: block; }
@@ -178,6 +204,7 @@ a.rate.kp:hover small { color: #fff; }
   margin: 0; padding: 6px 10px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
   background: rgba(226, 37, 47, .08); color: #d6d9e0; font-size: 12.5px; white-space: pre-line; overflow-wrap: anywhere;
   max-height: 11em; overflow: auto; overscroll-behavior: contain;  /* длинное описание прокручивается внутри карточки */
+  touch-action: pan-y;
 }
 .genres { display: flex; flex-wrap: wrap; gap: 5px; }
 .genres span {
@@ -226,7 +253,7 @@ a.rate.kp:hover small { color: #fff; }
 .hovercard .hc-move kbd { color: var(--dim); font: 700 10.5px/1 inherit; }
 
 .film-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.film-title { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.film-title { margin: 0; font-size: 16px; line-height: 1.2; }
 .film-orig { color: var(--muted); font-size: 12.5px; margin-top: -3px; }
 .film-rates { display: flex; flex-wrap: wrap; gap: 6px; }
 
@@ -247,7 +274,7 @@ a.rate.kp:hover small { color: #fff; }
 }
 .dialog.wide { width: min(1000px, 100%); }
 .dialog-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px 12px; }
-.dialog-head h2 { margin: 0; flex: 1; font-size: 17px; font-weight: 800; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dialog-head h2 { margin: 0; flex: 1; font-size: 19.5px; line-height: 1.2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dialog-body { padding: 4px 18px 18px; overflow: auto; }
 .dialog-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px 16px; border-top: 1px solid var(--border); }
 .dialog-text { color: #c9ced8; margin: 0; }
@@ -293,6 +320,10 @@ a.rate.kp:hover small { color: #fff; }
 .field > span { color: var(--muted); font-size: 12.5px; font-weight: 700; }
 textarea.input { height: auto; min-height: 96px; padding: 10px 12px; resize: vertical; line-height: 1.45; }
 .form-error { margin: 0; color: #ff8e91; font-size: 13px; font-weight: 600; }
+.check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.check input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent); }
+.check span { display: flex; flex-direction: column; gap: 1px; }
+.check small { color: var(--muted); font-size: 12.5px; }
 
 /* --- режим редактирования (только у стримера) ----------------------------- */
 .edit-bar {
@@ -320,8 +351,9 @@ textarea.input { height: auto; min-height: 96px; padding: 10px 12px; resize: ver
   .nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { flex: none; padding: 7px 10px; }
-  .twitch-link { width: 38px; padding: 0; justify-content: center; }
-  .twitch-link span { display: none; }
+  .social:not(.social-twitch) { display: none; }  /* на телефоне места мало: только Twitch, значком */
+  .social-twitch { width: 38px; padding: 0; }
+  .social-twitch span { display: none; }
 }
 @media (max-width: 720px) {
   .hovercard { width: min(360px, calc(100vw - 16px)); }
