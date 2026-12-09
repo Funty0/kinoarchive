@@ -1,1 +1,1 @@
-.ny body{background:radial-gradient(1200px 500px at 50% -200px,rgba(150,28,38,.16),transparent 70%),radial-gradient(700px 420px at 0 0,rgba(46,160,90,.10),transparent 70%),radial-gradient(700px 420px at 100% 0,rgba(245,192,74,.08),transparent 70%),var(--bg)}.ny-snow{position:fixed;left:0;top:var(--header-h);z-index:-1;width:100%;height:calc(100% - var(--header-h));pointer-events:none}
+.ny-snow{position:fixed;left:0;top:var(--header-h);z-index:-1;width:100%;height:calc(100% - var(--header-h));pointer-events:none}
